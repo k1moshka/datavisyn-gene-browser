@@ -1,0 +1,16 @@
+TODO:
+# - Implement nodejs api
+#  - list api must take a pagination settings and lsit of fields to return
+#    - GET /genes?page&limit&fields
+    - POST /gene/expr { ids: string[], type: "mean" }
+
+ - Implement lazy loading in table page_size=50
+    - DO NOT FORGET TO CHECK IF TABLE SUPPORT VIRTUALIZATION
+
+- Put all data logic to head component and share it via context api
+
+- Implement adding dynamically the fields using same api using optimistic UI
+
+- Implement filtering by all columns except EnsembleId
+
+- Handle loading errors, handle rendering errors

@@ -1,0 +1,28 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "webapi.js",
+  "scripts": {
+    "start": "tsx ./src/webapi.ts",
+    "dev": "nodemon --watch src --ext ts --exec tsx ./src/webapi.ts",
+    "prepare-data": "tsx ./prepare-data.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@package/data": "workspace:",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.12.3",
+    "csv-parser": "^3.2.1",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.21.0"
+  }
+}

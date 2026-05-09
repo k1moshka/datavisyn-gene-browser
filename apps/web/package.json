@@ -1,0 +1,46 @@
+{
+  "name": "web",
+  "description": "Solution for coding challenge from Datavisyn on simple gene browser as web-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": {
+    "email": "364844@gmail.com",
+    "name": "Ilia Melishnikov",
+    "url": "https://github.com/k1moshka"
+  },
+  "scripts": {
+    "prepare-data": "node ./convert_data.cjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mantine/core": "^9.1.1",
+    "@mantine/dates": "^9.1.1",
+    "@mantine/form": "^9.1.1",
+    "@mantine/hooks": "^9.1.1",
+    "@tabler/icons-react": "^3.43.0",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.20",
+    "mantine-react-table": "^2.0.0-beta.9",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "@package/data": "workspace:"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "csv-parser": "^3.2.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.10"
+  }
+}
