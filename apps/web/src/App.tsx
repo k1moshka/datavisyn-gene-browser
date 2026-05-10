@@ -1,8 +1,6 @@
 import "./style.css";
 
-import {
-  Suspense, useMemo
-} from "react";
+import { Suspense, useMemo } from "react";
 import { Stack } from "@mantine/core";
 
 import { type Tissue } from "@package/data";
@@ -10,7 +8,7 @@ import { type Tissue } from "@package/data";
 import AdditionalColumnsInput from "@/components/AdditionalColumns";
 import GeneVisalization from "@/components/GeneVisualization";
 import GeneTable from "@/components/GeneTable";
-import useGeneBrowser from "./useGeneBrowser";
+import useGeneBrowser from "@/useGeneBrowser";
 
 export default function App() {
   const geneBrowser = useGeneBrowser();
