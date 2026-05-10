@@ -6,7 +6,12 @@
   "scripts": {
     "dev:web": "cd ./apps/web && pnpm dev",
     "dev:api": "cd ./apps/api && pnpm dev",
-    "dev": "concurrently \"pnpm dev:web\" \"pnpm dev:api\""
+    "dev": "concurrently \"pnpm dev:web\" \"pnpm dev:api\"",
+    "build:api": "cd ./apps/api && pnpm prepare-data",
+    "build:web": "cd ./apps/web && pnpm build",
+    "build": "concurrently \"pnpm build:web\"",
+    "preview:web": "cd ./apps/web && pnpm preview",
+    "preview": "concurrently \"pnpm dev:api\" \"pnpm preview:web\""
   },
   "keywords": [],
   "author": "",
