@@ -1,3 +1,5 @@
+import "./style.css";
+
 import {
   startTransition,
   Suspense,
@@ -12,12 +14,15 @@ import {
   MantineReactTable,
   useMantineReactTable,
   type MRT_ColumnDef,
+  type MRT_RowSelectionState,
 } from "mantine-react-table";
 
-import { basic, type Gene } from "@package/data";
+import { basic, type Gene, type Tissue } from "@package/data";
 
 import { loadGenes } from "@/api";
 import AdditionalColumnsInput from "@/components/AdditionalColumns";
+import { Stack } from "@mantine/core";
+import GeneVisalization from "./components/GeneVisualization";
 
 const PAGE_SIZE = 25;
 
@@ -43,6 +48,10 @@ type TableStateAction = [
   | {
       type: "append_data";
       payload: Array<Gene>;
+    }
+  | {
+      type: "update_columns";
+      payload: Array<TableColumn>;
     },
 ];
 const initialState: TableState = {
@@ -68,7 +77,7 @@ export default function App() {
       } else if (action.type === "append_data") {
         return {
           ...state,
-          data: [...state.data, ...action.payload]
+          data: [...state.data, ...action.payload],
         };
       } else if (action.type === "change_additional_columns") {
         const { column } = action.payload;
@@ -84,6 +93,11 @@ export default function App() {
               ...action.payload.data[idx],
             };
           }),
+        };
+      } else if (action.type === "update_columns") {
+        return {
+          ...state,
+          columns: action.payload,
         };
       }
 
@@ -114,10 +128,14 @@ export default function App() {
 
     setLoading(true);
 
-    const { data } = await loadGenes(genes.data.length / PAGE_SIZE, PAGE_SIZE, genes.columns.map(c => c.header) as any);
+    const { data } = await loadGenes(
+      genes.data.length / PAGE_SIZE,
+      PAGE_SIZE,
+      genes.columns.map((c) => c.header) as any,
+    );
     dispatch({
       type: "append_data",
-      payload: data
+      payload: data,
     });
 
     setLoading(false);
@@ -127,8 +145,12 @@ export default function App() {
     newAdditionalColumns: Array<string>,
   ) => {
     startTransition(async () => {
+      const addedColumns: Array<string> = newAdditionalColumns.filter(
+        (c) => !genes.columns.find((gc) => gc.header === c),
+      );
+
       const newCols = [
-        ...genes.columns,
+        ...genes.columns.filter((c) => c.basic),
         ...newAdditionalColumns.map((c) => ({
           basic: false,
           header: c,
@@ -137,24 +159,40 @@ export default function App() {
       ];
       setColumnsOptimistic(newCols);
 
-      const { data } = await loadGenes(0, genes.data.length, newAdditionalColumns as any);
+      if (addedColumns.length > 0) {
+        const { data } = await loadGenes(
+          0,
+          genes.data.length,
+          addedColumns as any,
+        );
+
+        dispatch({
+          type: "change_additional_columns",
+          payload: { column: addedColumns[0], data },
+        });
+      }
 
       dispatch({
-        type: "change_additional_columns",
-        payload: { column: newAdditionalColumns.at(-1)!, data },
+        type: "update_columns",
+        payload: newCols,
       });
     });
   };
 
-  const handleScroll = useCallback((e: Event) => {
-    const containerRefElement = e.target as HTMLDivElement;
-    if (containerRefElement) {
-      const { scrollHeight, scrollTop, clientHeight } = containerRefElement;
-      if (scrollHeight - scrollTop - clientHeight < 200) {
-        handleLoadMore();
+  const handleScroll = useCallback(
+    (e: Event) => {
+      const containerRefElement = e.target as HTMLDivElement;
+      if (containerRefElement) {
+        const { scrollHeight, scrollTop, clientHeight } = containerRefElement;
+        if (scrollHeight - scrollTop - clientHeight < 200) {
+          handleLoadMore();
+        }
       }
-    }
-  }, [handleLoadMore]);
+    },
+    [handleLoadMore],
+  );
+
+  const [selected, setSelected] = useState<MRT_RowSelectionState>({});
 
   const table = useMantineReactTable({
     columns: genes.columns,
@@ -168,17 +206,47 @@ export default function App() {
     enableColumnResizing: true,
     enableColumnActions: false,
     enableTopToolbar: false,
+    enableBottomToolbar: false,
+    enableTableFooter: false,
+    enableRowSelection: true,
+    enableSelectAll: false,
+    enableMultiRowSelection: false,
+    onRowSelectionChange: (state) => {
+      setSelected(state);
+    },
+    mantineTableBodyRowProps: ({ row }) => ({
+      onClick: row.getToggleSelectedHandler(),
+      sx: { cursor: "pointer" },
+    }),
     state: {
-      showProgressBars: loading
+      showProgressBars: loading,
+      rowSelection: selected,
     },
     mantineTableContainerProps: {
       onScroll: handleScroll as any,
     },
   });
 
+  const selectedId = useMemo(() => {
+    const keys = Object.keys(selected);
+    if (selected[keys[0]]) {
+      return genes.data[parseInt(keys[0], 10)].Ensembl;
+    }
+    return null;
+  }, [genes.data, selected]);
+
+  const fields = useMemo(() => {
+    return genes.columns
+      .filter((c) => !c.basic)
+      .map((c) => c.header) as Array<Tissue>;
+  }, [genes.columns]);
+
   return (
-    <div>
-      <div>
+    <div className="container">
+      <div className="left">
+        <MantineReactTable table={table} />
+      </div>
+      <Stack className="right" gap="md">
         <Suspense fallback={<div>Loading...</div>}>
           <AdditionalColumnsInput
             columns={additionalColumns}
@@ -186,9 +254,8 @@ export default function App() {
             onChange={handleChangeAdditionalColumns}
           />
         </Suspense>
-      </div>
-
-      <MantineReactTable table={table} />
+        <GeneVisalization ensemblId={selectedId} fields={fields} />
+      </Stack>
     </div>
   );
 }

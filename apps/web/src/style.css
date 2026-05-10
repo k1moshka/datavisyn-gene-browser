@@ -1,0 +1,28 @@
+:root {
+  --sidebar-width: 700px; /* global scope */
+}
+
+.container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+.left {
+  position: absolute;
+  left: 0;
+  right: var(--sidebar-width);
+  top: 0;
+  bottom: 0;
+}
+.right {
+  position: absolute;
+  left: calc(100% - var(--sidebar-width));
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: 12px;
+  overflow-y: auto;
+}

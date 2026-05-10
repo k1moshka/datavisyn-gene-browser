@@ -1,4 +1,4 @@
-import { tissues, type Gene, type GeneField } from "@package/data";
+import { tissues, type EnsemblId, type Gene, type GeneField } from "@package/data";
 
 const API_LINK = "http://localhost:3000";
 
@@ -18,10 +18,17 @@ export async function loadGenes(page: number, limit: number, fields: Array<GeneF
     fields: fields.join(",")
   });
   const resp = await fetch(`${API_LINK}/genes?${query.toString()}`);
-  const json = await resp.json();
-  return json;
+  return resp.json();
 }
 
 export function getTissues() {
   return Promise.resolve(tissues as [...typeof tissues]);
+}
+
+export async function getGeneDetails(id: EnsemblId): Promise<Required<Gene>> {
+  const query = new URLSearchParams({
+    id
+  });
+  const resp = await fetch(`${API_LINK}/gene?${query.toString()}`);
+  return resp.json();
 }
