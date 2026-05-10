@@ -26,3 +26,59 @@
   padding: 12px;
   overflow-y: auto;
 }
+
+.ErrorBoundary__wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  padding: 24px;
+}
+
+.ErrorBoundary__card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.ErrorBoundary__title {
+  margin: 0;
+  margin-bottom: 12px;
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.ErrorBoundary__message {
+  margin: 0;
+  margin-bottom: 20px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.ErrorBoundary__error {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #334155;
+  overflow-x: auto;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.ErrorBoundary__button {
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
