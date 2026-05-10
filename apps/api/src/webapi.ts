@@ -13,9 +13,11 @@ const data =
 
 const app = express();
 
-app.use(cors({
-  origin: "*"
-}));
+app.use(
+  cors({
+    origin: "*",
+  }),
+);
 
 app.get("/genes", (req, res) => {
   const { page = "0", limit = "50", fields = "" } = req.query;
@@ -48,7 +50,7 @@ app.get("/gene", (req, res) => {
   const { id } = req.query;
   if (typeof id !== "string") {
     res.status(400).json({
-      message: "query param 'id' is required and must be EnsemblId"
+      message: "query param 'id' is required and must be EnsemblId",
     });
     return;
   }
@@ -56,12 +58,12 @@ app.get("/gene", (req, res) => {
   const ret = data.find((g: any) => g.Ensembl === id);
   if (!ret) {
     return res.status(400).json({
-      message: `id ${id} not found`
+      message: `id ${id} not found`,
     });
   }
 
   return res.json(ret);
-})
+});
 
 app.listen(3000, () => {
   console.log("API running on http://localhost:3000");
