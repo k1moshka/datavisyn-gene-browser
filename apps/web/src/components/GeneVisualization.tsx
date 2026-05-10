@@ -20,6 +20,7 @@ export default function GeneVisalization(props: Props) {
   useEffect(() => {
     (async () => {
       if (!ensemblId) {
+        setGene(null);
         return;
       }
 
