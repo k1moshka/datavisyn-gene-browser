@@ -5,7 +5,11 @@
   "main": "src/index.ts",
   "scripts": {},
   "keywords": [],
-  "author": "",
+  "author": {
+    "email": "364844@gmail.com",
+    "name": "Ilia Melishnikov",
+    "url": "https://github.com/k1moshka"
+  },
   "license": "ISC",
   "type": "module"
 }

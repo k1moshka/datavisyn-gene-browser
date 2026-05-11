@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "author": {
+    "email": "364844@gmail.com",
+    "name": "Ilia Melishnikov",
+    "url": "https://github.com/k1moshka"
+  },
   "scripts": {
     "dev:web": "cd ./apps/web && pnpm dev",
     "dev:api": "cd ./apps/api && pnpm dev",
@@ -14,7 +19,6 @@
     "preview": "concurrently \"pnpm dev:api\" \"pnpm preview:web\""
   },
   "keywords": [],
-  "author": "",
   "license": "ISC",
   "devEngines": {
     "packageManager": {
